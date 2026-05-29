@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 
 import pandas as pd
 
+from ai_quant.analysis.metrics import calc_metrics
 from ai_quant.core.strategy import DataProxy, Strategy
 from ai_quant.execution.order import Order, OrderStatus
 from ai_quant.execution.portfolio import Portfolio
@@ -20,6 +21,16 @@ class BacktestResult:
     @property
     def total_return(self) -> float:
         return (self.final_value - self.initial_cash) / self.initial_cash
+
+    def summary(self) -> None:
+        m = calc_metrics(self.equity_curve)
+        print(f"Total Return:   {m.total_return:.2%}")
+        print(f"Annualized:     {m.annualized_return:.2%}")
+        print(f"Max Drawdown:   {m.max_drawdown:.2%}")
+        print(f"Sharpe Ratio:   {m.sharpe_ratio:.2f}")
+        print(f"Sortino Ratio:  {m.sortino_ratio:.2f}")
+        print(f"Trades:         {len(self.trades)}")
+        print(f"Final Value:    ${self.final_value:,.2f}")
 
 
 class BacktestEngine:
