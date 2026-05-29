@@ -70,3 +70,46 @@ class DataProxy:
     @property
     def volume(self) -> pd.Series:
         return self._df["volume"].iloc[: self._pos + 1]
+
+
+from ai_quant.execution.order import Order, OrderSide
+from ai_quant.execution.portfolio import Portfolio, Position
+
+
+class Strategy:
+    data: DataProxy
+    portfolio: Portfolio
+    _pending_orders: list[Order]
+
+    def __init_subclass__(cls, **kwargs):
+        super().__init_subclass__(**kwargs)
+
+    def init(self) -> None:
+        pass
+
+    def next(self) -> None:
+        pass
+
+    def on_order(self, order: Order) -> None:
+        pass
+
+    @property
+    def position(self) -> Position | None:
+        if not hasattr(self, 'portfolio'):
+            return None
+        pos = self.portfolio.positions.get("AAPL")
+        return pos if pos and pos.quantity > 0 else None
+
+    def buy(self, symbol: str = "AAPL", quantity: int = 1) -> None:
+        if not hasattr(self, '_pending_orders'):
+            self._pending_orders = []
+        self._pending_orders.append(
+            Order(symbol=symbol, side=OrderSide.BUY, quantity=quantity)
+        )
+
+    def sell(self, symbol: str = "AAPL", quantity: int = 1) -> None:
+        if not hasattr(self, '_pending_orders'):
+            self._pending_orders = []
+        self._pending_orders.append(
+            Order(symbol=symbol, side=OrderSide.SELL, quantity=quantity)
+        )
