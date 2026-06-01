@@ -9,9 +9,9 @@ import pandas as pd
 class DataProvider(Protocol):
     def get_bars(self, symbol: str, timeframe: str,
                  start: datetime | str, end: datetime | str) -> pd.DataFrame:
-        """Return OHLCV data. Columns: open, high, low, close, volume. Index: DatetimeIndex."""
+        """返回 OHLCV 数据。列名：open, high, low, close, volume。索引：DatetimeIndex。"""
         ...
 
     def get_symbols(self) -> list[str]:
-        """Return available symbols."""
+        """返回可用的标的列表。"""
         ...

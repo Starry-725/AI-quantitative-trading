@@ -20,6 +20,9 @@ dev = [
     "pytest-asyncio>=0.21",
 ]
 
+[tool.setuptools.packages.find]
+include = ["ai_quant*"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"

@@ -12,7 +12,7 @@ class RiskChecker:
 
     def check(self, order: Order, portfolio: Portfolio,
               current_price: float) -> bool:
-        if order.side.value == 2:  # SELL
+        if order.side.value == 2:  # 卖出
             return True
 
         order_value = order.quantity * current_price

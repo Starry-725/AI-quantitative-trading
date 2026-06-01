@@ -57,7 +57,7 @@ class BacktestEngine:
         strategy.portfolio = portfolio
         strategy._pending_orders = []
 
-        # Allow init() to compute indicators on full data
+        # 允许 init() 使用完整数据计算指标
         data_proxy._pos = len(data) - 1
         strategy.init()
         data_proxy._pos = 0
@@ -66,10 +66,10 @@ class BacktestEngine:
         all_trades: list[Order] = []
 
         for i in range(len(data)):
-            # Strategy sees current bar and places orders
+            # 策略读取当前 K 线并下单
             strategy.next()
 
-            # Process any pending orders at current bar's close
+            # 以当前 K 线收盘价处理待成交订单
             current_bar = data_proxy.current
             for order in strategy._pending_orders:
                 broker.submit(order, current_bar.close)
@@ -78,13 +78,13 @@ class BacktestEngine:
                     strategy.on_order(order)
             strategy._pending_orders.clear()
 
-            # Track equity
+            # 记录权益
             prices = {}
             for sym, pos in portfolio.positions.items():
                 prices[sym] = current_bar.close
             equity_values.append(portfolio.total_value(prices))
 
-            # Advance to next bar
+            # 推进到下一根 K 线
             if data_proxy.has_next:
                 data_proxy.advance()
 

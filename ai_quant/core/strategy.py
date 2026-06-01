@@ -21,7 +21,7 @@ class Bar:
 
 
 class DataProxy:
-    """Provides access to OHLCV data for strategies."""
+    """为策略提供 OHLCV 数据访问。"""
 
     def __init__(self, df: pd.DataFrame) -> None:
         self._df = df
@@ -77,6 +77,7 @@ from ai_quant.execution.portfolio import Portfolio, Position
 
 
 class Strategy:
+    """策略基类"""
     data: DataProxy
     portfolio: Portfolio
     _pending_orders: list[Order]

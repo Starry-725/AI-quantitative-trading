@@ -3,7 +3,7 @@ from ai_quant.indicators.ta import SMA
 
 
 class SmaCrossStrategy(Strategy):
-    """Buy when short SMA crosses above long SMA, sell on cross below."""
+    """短期 SMA 上穿长期 SMA 时买入，下穿时卖出。"""
 
     short_period: int = 10
     long_period: int = 30

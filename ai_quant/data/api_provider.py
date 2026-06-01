@@ -20,6 +20,9 @@ class ApiProvider:
         interval_map = {"1d": "1d", "1h": "1h", "5m": "5m", "1m": "1m"}
         interval = interval_map.get(timeframe, "1d")
         df = yf.download(symbol, start=start, end=end, interval=interval)
+        # yfinance 对单标的返回 MultiIndex 列，需展平
+        if isinstance(df.columns, pd.MultiIndex):
+            df.columns = [c[0] for c in df.columns]
         df.columns = [c.lower() for c in df.columns]
         df = df[["open", "high", "low", "close", "volume"]]
         self._cache.put(cache_key, df)
